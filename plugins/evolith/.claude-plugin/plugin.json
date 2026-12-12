@@ -1,0 +1,11 @@
+{
+  "name": "evolith",
+  "displayName": "Evolith Lite",
+  "version": "0.1.0",
+  "description": "Gobernanza de arquitectura dentro de Claude Code: reglas MUST/SHOULD/COULD, compuertas de fase del SDLC (Discovery → Delivery) y ADRs. Claude evalúa el repositorio y reporta también lo que no pudo evaluar.",
+  "author": { "name": "BeyondNet Tech" },
+  "homepage": "https://github.com/beyondnetcode/evolith_claude_plugin",
+  "repository": "https://github.com/beyondnetcode/evolith_claude_plugin",
+  "license": "MIT",
+  "keywords": ["evolith", "arquitectura", "gobernanza", "adr", "sdlc", "phase-gates", "typescript", "csharp"]
+}

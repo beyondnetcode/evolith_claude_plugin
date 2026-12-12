@@ -1,0 +1,13 @@
+{
+  "name": "evolith-claude-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evolith Lite: plugin de Claude Code y marketplace de la suite Evolith.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "evolith": "node plugins/evolith/scripts/evolith.mjs"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "order": ["discovery", "design", "construction", "qa", "delivery"],
+  "phases": {
+    "discovery": {
+      "title": "Discovery",
+      "goal": "Entender el problema, a quién afecta y cómo se medirá el éxito antes de diseñar.",
+      "exitArtifacts": [
+        { "id": "vision", "title": "Visión y problema", "paths": ["{docs}/product/vision.md"], "expects": ["problema", "usuarios", "métricas de éxito", "alcance y no-alcance"] },
+        { "id": "risks", "title": "Riesgos y supuestos", "paths": ["{docs}/product/risks.md"], "expects": ["riesgos", "supuestos", "mitigación"] },
+        { "id": "topology-adr", "title": "ADR de topología inicial", "paths": ["{adr}/0001-*.md"], "expects": ["contexto", "decisión", "consecuencias"] }
+      ]
+    },
+    "design": {
+      "title": "Design",
+      "goal": "Fijar la arquitectura, los contratos y los atributos de calidad antes de construir.",
+      "exitArtifacts": [
+        { "id": "architecture", "title": "Visión de arquitectura", "paths": ["{docs}/architecture/overview.md"], "expects": ["contexto (C4 nivel 1)", "contenedores o módulos", "dependencias externas"] },
+        { "id": "nfr", "title": "Requisitos no funcionales", "paths": ["{docs}/quality/nfr.md"], "expects": ["rendimiento", "disponibilidad", "seguridad", "objetivos medibles"] },
+        { "id": "threat-model", "title": "Modelo de amenazas", "paths": ["{docs}/security/threat-model.md"], "expects": ["activos", "amenazas (STRIDE o similar)", "controles"] },
+        { "id": "contracts", "title": "Contratos públicos", "paths": ["contracts/**", "{docs}/contracts/**", "**/openapi*.yaml", "**/openapi*.json", "**/*.proto"], "expects": ["API o eventos que expone el producto"] }
+      ]
+    },
+    "construction": {
+      "title": "Construction",
+      "goal": "Construir con las reglas del producto pasando en cada cambio.",
+      "exitArtifacts": [
+        { "id": "test-plan", "title": "Plan de pruebas", "paths": ["{docs}/quality/test-plan.md"], "expects": ["niveles de prueba", "criterios de aceptación", "cobertura objetivo"] },
+        { "id": "ci", "title": "Pipeline de CI", "paths": [".github/workflows/*.yml", ".github/workflows/*.yaml", "azure-pipelines.yml", ".gitlab-ci.yml"], "expects": ["build", "pruebas"] }
+      ]
+    },
+    "qa": {
+      "title": "QA",
+      "goal": "Demostrar con evidencia que el producto cumple los criterios y los NFR.",
+      "exitArtifacts": [
+        { "id": "test-report", "title": "Informe de pruebas", "paths": ["{docs}/quality/test-report.md"], "expects": ["resultados", "defectos abiertos", "decisión go/no-go"] },
+        { "id": "release-notes", "title": "Notas de versión", "paths": ["CHANGELOG.md", "{docs}/release/notes.md"], "expects": ["cambios de la versión"] }
+      ]
+    },
+    "delivery": {
+      "title": "Delivery",
+      "goal": "Entregar y operar con capacidad de volver atrás.",
+      "exitArtifacts": [
+        { "id": "runbook", "title": "Runbook de operación", "paths": ["{docs}/operations/runbook.md"], "expects": ["despliegue", "monitoreo y alertas", "rollback"] }
+      ]
+    }
+  }
+}

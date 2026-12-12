@@ -1,0 +1,18 @@
+{
+  "name": "evolith",
+  "owner": { "name": "BeyondNet Tech" },
+  "metadata": {
+    "description": "Marketplace de la suite Evolith para Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "evolith",
+      "source": "./plugins/evolith",
+      "description": "Evolith Lite: gobernanza de arquitectura dentro de Claude Code. Reglas MUST/SHOULD/COULD, compuertas de fase del SDLC y ADRs, con Claude como motor de evaluación.",
+      "version": "0.1.0",
+      "category": "architecture",
+      "keywords": ["evolith", "arquitectura", "gobernanza", "adr", "sdlc", "phase-gates"]
+    }
+  ]
+}

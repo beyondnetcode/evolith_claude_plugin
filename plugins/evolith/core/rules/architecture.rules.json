@@ -1,0 +1,21 @@
+{
+  "pack": "architecture",
+  "title": "Arquitectura y dependencias",
+  "rules": [
+    { "id": "EVL-ARCH-001", "title": "La estructura del código corresponde a la topología declarada", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "check": "Compara spec.topology con la estructura real: un modular-monolith tiene módulos con límites claros en un solo desplegable; microservices tiene servicios desplegables por separado; event-driven tiene productores, consumidores y contratos de eventos.",
+      "remediation": "Ajusta la estructura o registra un ADR que cambie la topología." },
+    { "id": "EVL-ARCH-002", "title": "El dominio no depende de infraestructura", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "check": "Busca imports/usings desde la capa de dominio (Domain, domain/, core/) hacia infraestructura (ORM, HTTP, mensajería, SDKs cloud). En C#: referencias de proyecto en el .csproj de Domain. En TS: imports en src/**/domain/**.",
+      "remediation": "Invierte la dependencia con un puerto (interfaz) en el dominio y un adaptador en infraestructura." },
+    { "id": "EVL-ARCH-003", "title": "Sin dependencias cíclicas entre módulos", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "check": "Construye el grafo de dependencias entre módulos o proyectos (referencias de .csproj, imports entre carpetas de módulo, workspaces) y busca ciclos." },
+    { "id": "EVL-ARCH-004", "title": "Las integraciones externas pasan por una capa anticorrupción", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "check": "Los modelos de sistemas externos no deben filtrarse al dominio: debe haber un adaptador o traductor (ACL) entre el cliente externo y el modelo propio." },
+    { "id": "EVL-ARCH-005", "title": "Los contratos públicos están versionados", "priority": "SHOULD", "phases": ["design", "construction", "qa", "delivery"],
+      "check": "Las APIs y eventos expuestos tienen contrato explícito (OpenAPI, AsyncAPI, proto, JSON Schema) con versión." },
+    { "id": "EVL-ARCH-006", "title": "Los servicios no comparten base de datos", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "topologies": ["microservices", "distributed-modules", "event-driven"],
+      "check": "Cada servicio o módulo distribuido es dueño de su esquema: no hay cadenas de conexión ni migraciones apuntando al mismo esquema desde dos servicios." }
+  ]
+}

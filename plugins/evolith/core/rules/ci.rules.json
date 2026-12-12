@@ -1,0 +1,14 @@
+{
+  "pack": "ci",
+  "title": "Integración continua",
+  "rules": [
+    { "id": "EVL-CI-001", "title": "Existe un pipeline de CI", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "exists", "paths": [".github/workflows/*.yml", ".github/workflows/*.yaml", "azure-pipelines.yml", ".gitlab-ci.yml"] } },
+    { "id": "EVL-CI-002", "title": "El CI ejecuta las pruebas", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "check": "Lee los workflows: algún job debe ejecutar las pruebas (npm test, vitest, jest, dotnet test...) en pull requests." },
+    { "id": "EVL-CI-003", "title": "El CI ejecuta lint o análisis estático", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "check": "Algún job ejecuta lint/format/análisis (eslint, prettier --check, dotnet format --verify-no-changes, analizadores Roslyn)." },
+    { "id": "EVL-CI-004", "title": "La rama principal está protegida", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "check": "No se puede ver en los ficheros. Si `gh` está disponible y autenticado, consulta `gh api repos/{owner}/{repo}/branches/{rama}/protection`. Si no hay forma de comprobarlo, el veredicto es skipped, nunca passed." }
+  ]
+}

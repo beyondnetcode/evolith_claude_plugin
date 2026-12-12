@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: JSON del plugin bien formado
+        run: |
+          for f in .claude-plugin/marketplace.json plugins/evolith/.claude-plugin/plugin.json plugins/evolith/hooks/hooks.json plugins/evolith/core/*.json plugins/evolith/core/rules/*.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "JSON inválido: $f"; exit 1; }
+          done

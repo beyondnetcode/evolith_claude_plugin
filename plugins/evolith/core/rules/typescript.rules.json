@@ -1,0 +1,16 @@
+{
+  "pack": "typescript",
+  "title": "Stack TypeScript / Node",
+  "stack": ["typescript", "javascript"],
+  "rules": [
+    { "id": "EVL-TS-001", "title": "TypeScript en modo strict", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "contains", "paths": ["**/tsconfig.json", "**/tsconfig.base.json"], "pattern": "\"strict\"\\s*:\\s*true" },
+      "check": "Si el probe falla, sigue la cadena de `extends` del tsconfig antes de dar failed." },
+    { "id": "EVL-TS-002", "title": "Linter configurado", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "exists", "paths": ["**/eslint.config.*", "**/.eslintrc*", "**/biome.json", "**/biome.jsonc"] } },
+    { "id": "EVL-TS-003", "title": "Versión de Node declarada", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "contains", "paths": ["**/package.json"], "pattern": "\"engines\"\\s*:" } },
+    { "id": "EVL-TS-004", "title": "Sin `any` explícito en el dominio", "priority": "COULD", "phases": ["construction", "qa", "delivery"],
+      "check": "Busca `: any`, `as any` y `<any>` en las carpetas de dominio." }
+  ]
+}
