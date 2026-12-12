@@ -1,0 +1,21 @@
+{
+  "description": "Evolith Lite: contexto del producto al abrir sesión y validación de evolith.lite.yaml al editarlo.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/evolith.mjs\" hook-session", "timeout": 15 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/evolith.mjs\" hook-post-edit", "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "pack": "security",
+  "title": "Seguridad del repositorio",
+  "rules": [
+    { "id": "EVL-SEC-001", "title": "No hay secretos versionados", "priority": "MUST", "phases": ["*"],
+      "check": "Con `git ls-files` busca ficheros .env, *.pem, *.pfx, id_rsa, appsettings.*.json con contraseñas, y cadenas con forma de token (AKIA..., ghp_..., sk-..., 'Password=') en los ficheros versionados. No imprimas el valor del secreto en el informe: solo fichero y línea.",
+      "remediation": "Elimina el secreto, rótalo y muévelo a un gestor de secretos o variables de entorno." },
+    { "id": "EVL-SEC-002", "title": ".gitignore excluye ficheros de entorno", "priority": "MUST", "phases": ["*"],
+      "probe": { "type": "contains", "paths": [".gitignore"], "pattern": "(^|\\n)\\s*\\*?\\.env" } },
+    { "id": "EVL-SEC-003", "title": "Dependencias fijadas con lockfile", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "check": "Cada proyecto con dependencias (cada package.json con dependencias, cada solución .NET) debe tener su lockfile o gestión central de versiones.",
+      "probe": { "type": "exists", "paths": ["**/package-lock.json", "**/pnpm-lock.yaml", "**/yarn.lock", "**/packages.lock.json", "**/Directory.Packages.props"] } },
+    { "id": "EVL-SEC-004", "title": "Política de seguridad publicada", "priority": "SHOULD", "phases": ["qa", "delivery"],
+      "probe": { "type": "exists", "paths": ["SECURITY.md", "SECURITY.es.md", ".github/SECURITY.md"] } },
+    { "id": "EVL-SEC-005", "title": "Actualización automática de dependencias", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "exists", "paths": [".github/dependabot.yml", ".github/dependabot.yaml", "renovate.json", ".github/renovate.json"] } }
+  ]
+}

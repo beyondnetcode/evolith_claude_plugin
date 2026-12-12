@@ -1,0 +1,22 @@
+{
+  "pack": "core",
+  "title": "Núcleo del producto",
+  "rules": [
+    { "id": "EVL-CORE-001", "title": "El manifiesto evolith.lite.yaml es válido", "priority": "MUST", "phases": ["*"],
+      "probe": { "type": "manifest" },
+      "remediation": "Ejecuta /evolith:init o corrige los errores que reporta el validador." },
+    { "id": "EVL-CORE-002", "title": "README explica propósito y cómo ejecutar el producto", "priority": "MUST", "phases": ["*"],
+      "probe": { "type": "exists", "paths": ["README.md", "README.es.md"] },
+      "check": "Lee el README: debe decir qué es el producto, para quién y cómo construirlo/ejecutarlo en local.",
+      "remediation": "Añade secciones 'Qué es' y 'Cómo ejecutarlo'." },
+    { "id": "EVL-CORE-003", "title": "Licencia declarada", "priority": "SHOULD", "phases": ["*"],
+      "probe": { "type": "exists", "paths": ["LICENSE", "LICENSE.md", "LICENSE.txt"] } },
+    { "id": "EVL-CORE-004", "title": "Registro de ADRs con al menos una decisión", "priority": "MUST", "phases": ["design", "construction", "qa", "delivery"],
+      "probe": { "type": "exists", "paths": ["{adr}/*.md"] },
+      "remediation": "Crea el primer ADR con /evolith:adr." },
+    { "id": "EVL-CORE-005", "title": "Cada ADR tiene estado, contexto, decisión y consecuencias", "priority": "SHOULD", "phases": ["design", "construction", "qa", "delivery"],
+      "check": "Revisa los ADRs del registro: cada uno debe declarar estado (Propuesto/Aceptado/Reemplazado/Rechazado), contexto, decisión y consecuencias. Un ADR reemplazado debe enlazar al que lo reemplaza." },
+    { "id": "EVL-CORE-006", "title": "Convenciones de contribución documentadas", "priority": "COULD", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "exists", "paths": ["CONTRIBUTING.md", "CONTRIBUTING.es.md", "commitlint.config.*"] } }
+  ]
+}

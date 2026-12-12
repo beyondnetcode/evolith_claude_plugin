@@ -1,0 +1,18 @@
+{
+  "pack": "dotnet",
+  "title": "Stack .NET / C#",
+  "stack": ["csharp"],
+  "rules": [
+    { "id": "EVL-NET-001", "title": "Nullable reference types habilitados", "priority": "MUST", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "contains", "paths": ["Directory.Build.props", "**/*.csproj"], "pattern": "<Nullable>\\s*enable\\s*</Nullable>" },
+      "check": "Debe aplicar a todos los proyectos: si no está en Directory.Build.props, comprueba cada .csproj." },
+    { "id": "EVL-NET-002", "title": "Warnings tratados como errores", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "contains", "paths": ["Directory.Build.props", "**/*.csproj"], "pattern": "<TreatWarningsAsErrors>\\s*true\\s*</TreatWarningsAsErrors>" } },
+    { "id": "EVL-NET-003", "title": "Gestión central de paquetes", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "exists", "paths": ["Directory.Packages.props"] } },
+    { "id": "EVL-NET-004", "title": "Pruebas de arquitectura automatizadas", "priority": "SHOULD", "phases": ["construction", "qa", "delivery"],
+      "check": "Busca un proyecto de pruebas que use NetArchTest, ArchUnitNET o similar para verificar las dependencias entre capas." },
+    { "id": "EVL-NET-005", "title": "SDK fijado con global.json", "priority": "COULD", "phases": ["construction", "qa", "delivery"],
+      "probe": { "type": "exists", "paths": ["global.json"] } }
+  ]
+}
